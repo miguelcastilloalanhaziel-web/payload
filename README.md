@@ -10,7 +10,7 @@ automáticamente el **pase de salida** con QR, y la caseta lo verifica al instan
 - **App:** https://payload-omega-ten.vercel.app (cobros reales de **$0.01 MXN** con CoDi)
 - **Caseta:** https://payload-omega-ten.vercel.app/caseta (verifica el QR del pase)
 - **Panel del recinto:** https://payload-omega-ten.vercel.app/panel (usuario `recinto`; la contraseña va en el formulario de entrega, no en este repositorio)
-- **Guías ficticias:** `999-12345675`, `999-23456786`, `999-34567890`, `999-45678905` y `999-56789014` (esta última tiene un bloqueo aduanero: se puede pagar, pero la caseta no la libera). Si una guía ya fue pagada, la app muestra su pase en lugar de cobrar otra vez.
+- **Guías ficticias:** hay 17 (`lib/cargas.ts`). Al tocar el buscador, la app **sugiere primero las que aún no se han pagado**, para que siempre puedas probar el cobro CoDi real de $0.01. También sugiere `999-56789014` (bloqueo aduanero: se paga, pero la caseta no la libera) y una ya pagada para ver su pase. Si una guía ya fue pagada, la app muestra su pase en lugar de cobrar otra vez.
 - **Salud:** https://payload-omega-ten.vercel.app/api/salud muestra el modo y qué variables faltan, sin mostrar secretos.
 
 Las llaves (API de pey, secreto del webhook, Redis, firma de pases y contraseña del panel) viven solo en las
