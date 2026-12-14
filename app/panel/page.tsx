@@ -39,6 +39,10 @@ export default async function Panel() {
     return inicio && inicio <= p.recibidoEn ? [p.recibidoEn - inicio] : [];
   });
   const promedio = tiempos.length ? Math.round(tiempos.reduce((a, b) => a + b, 0) / tiempos.length / 1000) : null;
+  // Del pago al pase: desde que el banco confirma el pago (datePaid de pey) hasta que Payload recibe el aviso y emite el pase.
+  const aPase = pagos.flatMap(p => !p.simulado && p.recibidoEn >= p.pagadoEn ? [p.recibidoEn - p.pagadoEn] : []);
+  const promedioPase = aPase.length ? Math.round(aPase.reduce((a, b) => a + b, 0) / aPase.length / 1000) : null;
+  const duracion = (s: number | null) => s === null ? "—" : s < 60 ? s + " s" : Math.floor(s / 60) + " min " + s % 60 + " s";
 
   const movimientos: Movimiento[] = [];
   for (const p of pagos) {
@@ -85,9 +89,9 @@ export default async function Panel() {
             <small className="kpi-nota">Desde el inicio · $0 de comisión</small>
           </div>
           <div className="kpi">
-            <div className="kpi-titulo">Tiempo de confirmación</div>
-            <strong>{promedio === null ? "—" : promedio < 60 ? promedio + " s" : Math.floor(promedio / 60) + " min " + promedio % 60 + " s"}</strong>
-            <small className="kpi-nota">Promedio desde la solicitud hasta el aviso de pago · {tiempos.length} pagos</small>
+            <div className="kpi-titulo">Del pago al pase</div>
+            <strong>{duracion(promedioPase)}</strong>
+            <small className="kpi-nota">Promedio desde que el banco confirma hasta emitir el pase · {aPase.length} pagos reales · El cliente tarda {duracion(promedio)} en pagar</small>
           </div>
           <div className="kpi">
             <div className="kpi-titulo">Por retirar</div>
