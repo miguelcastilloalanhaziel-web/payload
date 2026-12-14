@@ -1,0 +1,27 @@
+{
+  "name": "payload",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pago de almacenaje y maniobras en recinto fiscalizado con CoDi y pase de salida automático.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "probar:webhook": "node scripts/probar-webhook.mjs",
+    "probar:pagos": "node scripts/probar-pagos.mjs"
+  },
+  "dependencies": {
+    "@upstash/redis": "1.41.1",
+    "next": "16.5.1",
+    "qrcode.react": "4.2.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.9.3"
+  }
+}

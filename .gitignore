@@ -1,0 +1,19 @@
+node_modules/
+.next/
+.next-*/
+out/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+
+# Variables de entorno: NUNCA se suben (llaves de pey, Redis, etc.)
+.env
+.env.*
+!.env.example
+
+npm-debug.log*
+.DS_Store
+
+.vercel
+.env*
+!.env.example

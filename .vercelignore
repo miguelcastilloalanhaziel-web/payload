@@ -1,0 +1,8 @@
+# Nunca subir claves ni archivos locales a Vercel
+.env
+.env.*
+!.env.example
+node_modules
+.next
+.next-*/
+*.tsbuildinfo
